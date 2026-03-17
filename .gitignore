@@ -1,5 +1,15 @@
+
 node_modules/
-*.zip
-.env
+npm-debug.log*
+
+
 lambda.zip
+*.zip
+
+
+.env
+.env.local
+
+
 .DS_Store
+Thumbs.db

@@ -26,7 +26,7 @@ export const handler = async (event) => {
   }
 
   try {
-    // ─── GET → Listar todos ──────────────────────────────────────────────────
+    
     if (method === "GET") {
       const command = new ScanCommand({ TableName: TABLE_NAME });
       const result = await docClient.send(command);
@@ -40,7 +40,7 @@ export const handler = async (event) => {
       };
     }
 
-    // ─── POST → Registrar nuevo ──────────────────────────────────────────────
+  
     if (method === "POST") {
       const body = JSON.parse(event.body || "{}");
       const { placa, marca, modelo, anio, estado, gps_device_id } = body;
@@ -56,7 +56,7 @@ export const handler = async (event) => {
       }
 
       const item = {
-        placa: placa.trim().toUpperCase(), // ← minúscula, igual que la tabla
+        placa: placa.trim().toUpperCase(),
         marca: marca.trim(),
         modelo: modelo.trim(),
         anio: anio.trim(),
@@ -68,7 +68,7 @@ export const handler = async (event) => {
       const command = new PutCommand({
         TableName: TABLE_NAME,
         Item: item,
-        ConditionExpression: "attribute_not_exists(placa)", // ← minúscula
+        ConditionExpression: "attribute_not_exists(placa)", 
       });
 
       await docClient.send(command);
