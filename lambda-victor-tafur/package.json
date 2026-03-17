@@ -1,0 +1,21 @@
+{
+  "name": "lambda-victor-tafur",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node --experimental-vm-modules ./node_modules/jest-cli/bin/jest.js --forceExit"
+  },
+  "jest": {
+    "testMatch": ["**/*.test.mjs"],
+    "testTimeout": 10000
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1010.0",
+    "@aws-sdk/lib-dynamodb": "3.1010.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}

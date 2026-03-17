@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flota de Camiones · Gestión Profesional</title>
+  <!-- Fuentes modernas y limpias -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <!-- Iconos (sencillos, solo para apoyo visual) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === VARIABLES: PALETA CLARA, PROFESIONAL Y TRANQUILA === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f4f7fc;  /* Fondo general suave */
+      font-family: "Inter", sans-serif;
+      color: #1e293b;              /* Texto principal oscuro (pero no negro puro) */
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Tarjeta contenedora principal (efecto "elevado", muy usado en dashboards) */
+    .dashboard {
+      max-width: 1300px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.15);
+      overflow: hidden;
+      border: 1px solid rgba(0, 40, 80, 0.05);
+    }
+
+    /* === HEADER: BANDERA CORPORATIVA === */
+    .app-header {
+      padding: 1.5rem 2rem;
+      background: white;
+      border-bottom: 1px solid #e9edf4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      background: #0a3b5b;        /* Azul petróleo corporativo */
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 18px -6px rgba(10, 59, 91, 0.3);
+    }
+
+    .logo-text h1 {
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #0a1e2e;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      color: #5d6f85;
+      font-size: 1rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Botón "Agregar camión" con estilo llamativo pero elegante */
+    .btn-primary {
+      background: #0f5b8c;         /* Azul corporativo */
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 14px rgba(15, 91, 140, 0.25);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-primary i {
+      font-size: 1.1rem;
+    }
+
+    .btn-primary:hover {
+      background: #0c4a73;
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(15, 91, 140, 0.35);
+    }
+
+    /* === CONTENIDO PRINCIPAL === */
+    .content {
+      padding: 2rem;
+    }
+
+    /* Formulario (inicialmente oculto, como en tu código) */
+    .form-panel {
+      background: #f9fcff;
+      border-radius: 28px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #dde7f0;
+      box-shadow: 0 8px 18px -8px rgba(0,45,85,0.08);
+      display: none;
+    }
+
+    .form-panel.visible {
+      display: block;
+    }
+
+    .form-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .form-title i {
+      color: #0f5b8c;
+      font-size: 1.5rem;
+      background: #e1edff;
+      padding: 8px;
+      border-radius: 14px;
+    }
+
+    .form-title h2 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #0a2a41;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field label {
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #52718e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field label i {
+      font-size: 0.9rem;
+      width: 18px;
+      color: #0f5b8c;
+    }
+
+    .field input {
+      background: white;
+      border: 1.5px solid #dae2ed;
+      border-radius: 18px;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+      color: #1a3048;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #0f5b8c;
+      box-shadow: 0 0 0 4px rgba(15, 91, 140, 0.15);
+    }
+
+    .field input::placeholder {
+      color: #a7bbd0;
+      font-weight: 300;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-save {
+      background: #1e8b5c;         /* Verde corporativo (acción positiva) */
+      color: white;
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 10px rgba(30, 139, 92, 0.3);
+    }
+
+    .btn-save:hover {
+      background: #167a4d;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: #4a5f7a;
+      border: 1.5px solid #ccd9e9;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-cancel:hover {
+      background: #f2f8ff;
+      border-color: #96b0cc;
+    }
+
+    /* === TABLA: LIMPIA Y LEGIBLE === */
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .table-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .table-header-left i {
+      color: #0f5b8c;
+      background: #e3f0ff;
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    .table-header-left h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #1f3c5a;
+    }
+
+    .count-badge {
+      background: #e2ecfb;
+      color: #0f5b8c;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    /* Contenedor con scroll horizontal si es necesario (responsive) */
+    .table-wrapper {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #e6ecf5;
+      overflow-x: auto;
+      box-shadow: 0 5px 15px -5px rgba(0,20,40,0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    th {
+      text-align: left;
+      padding: 1.2rem 1.5rem;
+      background: #f4fafd;
+      color: #2a4d6e;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #d3e2f0;
+    }
+
+    td {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid #eaeff7;
+      color: #264a6b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f6fbff;
+    }
+
+    /* Estilo especial para la placa (mono/despegada) */
+    .placa {
+      font-family: 'Inter', monospace;
+      font-weight: 600;
+      background: #ecf4fd;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      display: inline-block;
+      color: #0a3b5b;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Badges de estado con colores suaves */
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-align: center;
+      min-width: 110px;
+      border: 1px solid transparent;
+    }
+
+    .badge-activo {
+      background: #e2f3e4;
+      color: #1b7340;
+      border-color: #b2dfbe;
+    }
+
+    .badge-inactivo {
+      background: #f0f2f5;
+      color: #5b6f89;
+      border-color: #d3dde8;
+    }
+
+    .badge-mantenimiento {
+      background: #fff0db;
+      color: #b55a0e;
+      border-color: #fad7b3;
+    }
+
+    /* GPS id con tipografía mono */
+    .gps-id {
+      font-family: 'Inter', monospace;
+      background: #f0f5fd;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+
+    /* Estado vacío/loader */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #7b94af;
+    }
+
+    .loader {
+      border: 4px solid #e2eaf5;
+      border-top: 4px solid #0f5b8c;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 0.8s linear infinite;
+      margin: 2rem auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ffffff;
+      color: #1a344d;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 15px 30px -10px rgba(0,50,100,0.2);
+      border-left: 5px solid #1e8b5c;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      border: 1px solid #cde0f0;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      border-left-color: #c74444;
+    }
+
+    /* Error banner */
+    .api-error {
+      background: #ffefef;
+      border: 1px solid #fbc5c5;
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      color: #ac4242;
+      font-weight: 500;
+      display: none;
+    }
+    .api-error.visible { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- HEADER MEJORADO -->
+  <div class="app-header">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <div class="logo-text">
+        <h1>Camiones <span>· flota profesional</span></h1>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="toggleForm()">
+      <i class="fas fa-plus-circle"></i> Agregar camión
+    </button>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="content">
+    <!-- Banner de error (misma funcionalidad) -->
+    <div class="api-error" id="apiError"></div>
+
+    <!-- Formulario de registro (exactamente los mismos campos) -->
+    <div class="form-panel" id="formPanel">
+      <div class="form-title">
+        <i class="fas fa-pen-alt"></i>
+        <h2>Registrar nuevo camión</h2>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label><i class="fas fa-clipboard"></i> Placa *</label>
+          <input type="text" id="placa" placeholder="ABC123" maxlength="10" />
+        </div>
+        <div class="field">
+          <label><i class="fas fa-tag"></i> Marca *</label>
+          <input type="text" id="marca" placeholder="Volvo" />
+        </div>
+        <div class="field">
+          <label><i class="fas fa-cog"></i> Modelo *</label>
+          <input type="text" id="modelo" placeholder="FH16" />
+        </div>
+        <div class="field">
+          <label><i class="fas fa-calendar"></i> Año *</label>
+          <input type="text" id="anio" placeholder="2022" maxlength="4" />
+        </div>
+        <div class="field">
+          <label><i class="fas fa-clipboard-check"></i> Estado *</label>
+          <input type="text" id="estado" placeholder="Activo / Inactivo / Mantenimiento" />
+        </div>
+        <div class="field">
+          <label><i class="fas fa-satellite-dish"></i> GPS Device ID</label>
+          <input type="text" id="gps_device_id" placeholder="GPS-001" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-save" id="btnGuardar" onclick="guardarCamion()">
+          <i class="fas fa-check-circle"></i> GUARDAR
+        </button>
+        <button class="btn-cancel" onclick="cancelar()">
+          <i class="fas fa-times-circle"></i> CANCELAR
+        </button>
+      </div>
+    </div>
+
+    <!-- SECCIÓN TABLA (LISTADO) -->
+    <div class="table-section">
+      <div class="table-header">
+        <div class="table-header-left">
+          <i class="fas fa-list-ul"></i>
+          <h3>Registro de camiones</h3>
+        </div>
+        <span class="count-badge" id="countBadge">0 registros</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Placa</th>
+              <th>Marca</th>
+              <th>Modelo</th>
+              <th>Año</th>
+              <th>Estado</th>
+              <th>GPS Device ID</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCamiones">
+            <tr><td colspan="6" style="padding: 0;"><div class="loader"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast (notificaciones emergentes) -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle" style="color:#1e8b5c;"></i> <span id="toastMsg">Mensaje</span>
+</div>
+
+<script>
+  // ⚙️ CONFIGURACIÓN: TU MISMA URL, NADA CAMBIA AQUÍ
+  const API_URL = "https://xfmpjga7mk.execute-api.us-east-1.amazonaws.com/prod/camiones";
+
+  // ── Control de UI (exactamente igual que antes, solo renombrado visualmente) ──
+  let formVisible = false;
+  const formPanel = document.getElementById("formPanel");
+  const btnGuardar = document.getElementById("btnGuardar");
+  const tablaCamiones = document.getElementById("tablaCamiones");
+  const countBadge = document.getElementById("countBadge");
+  const toast = document.getElementById("toast");
+  const toastMsg = document.getElementById("toastMsg");
+  const apiError = document.getElementById("apiError");
+
+  function toggleForm() {
+    formVisible = !formVisible;
+    formPanel.classList.toggle("visible", formVisible);
+    if (formVisible) document.getElementById("placa").focus();
+  }
+
+  function cancelar() {
+    limpiarFormulario();
+    formVisible = false;
+    formPanel.classList.remove("visible");
+  }
+
+  function limpiarFormulario() {
+    ["placa", "marca", "modelo", "anio", "estado", "gps_device_id"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+  }
+
+  // Toast mejorado (misma funcionalidad, aspecto renovado)
+  function showToast(msg, isError = false) {
+    toastMsg.innerText = msg;
+    toast.className = "toast show" + (isError ? " error" : "");
+    if (isError) {
+      toast.querySelector("i").style.color = "#c74444";
+      toast.querySelector("i").className = "fas fa-exclamation-circle";
+    } else {
+      toast.querySelector("i").style.color = "#1e8b5c";
+      toast.querySelector("i").className = "fas fa-check-circle";
+    }
+    setTimeout(() => toast.classList.remove("show"), 3000);
+  }
+
+  function showApiError(msg) {
+    apiError.textContent = "⚠ " + msg;
+    apiError.classList.add("visible");
+    setTimeout(() => apiError.classList.remove("visible"), 5000);
+  }
+
+  // Badge de estado (misma lógica, clases actualizadas)
+  function badgeEstado(estado) {
+    const e = (estado || "").toLowerCase();
+    let cls = "badge-inactivo";
+    if (e.includes("activo")) cls = "badge-activo";
+    else if (e.includes("mantenimiento")) cls = "badge-mantenimiento";
+    else if (e.includes("inactivo")) cls = "badge-inactivo";
+    return `<span class="badge ${cls}">${estado}</span>`;
+  }
+
+  // Listar camiones (mismo funcionamiento, presentación nueva)
+  async function listarCamiones() {
+    tablaCamiones.innerHTML = `<tr><td colspan="6"><div class="loader"></div></td></tr>`;
+
+    try {
+      const res = await fetch(API_URL, { method: "GET" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const camiones = data.camiones || [];
+
+      countBadge.innerText = camiones.length + (camiones.length === 1 ? " registro" : " registros");
+
+      if (camiones.length === 0) {
+        tablaCamiones.innerHTML = `
+          <tr><td colspan="6">
+            <div class="empty-state">
+              <i class="fas fa-truck" style="font-size:2.5rem; opacity:0.3; margin-bottom:1rem; display:block;"></i>
+              No hay camiones registrados aún
+            </div>
+          </td></tr>`;
+        return;
+      }
+
+      tablaCamiones.innerHTML = camiones.map(c => `
+        <tr>
+          <td><span class="placa">${c.placa || ""}</span></td>
+          <td><span style="font-weight:500;">${c.marca || ""}</span></td>
+          <td>${c.modelo || ""}</td>
+          <td>${c.anio || ""}</td>
+          <td>${badgeEstado(c.estado)}</td>
+          <td><span class="gps-id">${c.gps_device_id ? c.gps_device_id : "—"}</span></td>
+        </tr>
+      `).join("");
+
+    } catch (err) {
+      console.error(err);
+      tablaCamiones.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="fas fa-exclamation-triangle"></i> Error de conexión</div></td></tr>`;
+      showApiError("No se pudo conectar con la API.");
+    }
+  }
+
+  // Guardar camión (lógica intacta)
+  async function guardarCamion() {
+    const campos = {
+      placa: document.getElementById("placa").value.trim(),
+      marca: document.getElementById("marca").value.trim(),
+      modelo: document.getElementById("modelo").value.trim(),
+      anio: document.getElementById("anio").value.trim(),
+      estado: document.getElementById("estado").value.trim(),
+      gps_device_id: document.getElementById("gps_device_id").value.trim(),
+    };
+
+    if (!campos.placa || !campos.marca || !campos.modelo || !campos.anio || !campos.estado) {
+      showToast("Completa todos los campos obligatorios", true);
+      return;
+    }
+
+    btnGuardar.disabled = true;
+    btnGuardar.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> GUARDANDO...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(campos),
+      });
+
+      const data = await res.json();
+
+      if (res.status === 201) {
+        showToast("✓ Camión registrado");
+        cancelar();
+        await listarCamiones();
+      } else if (res.status === 409) {
+        showToast("Ya existe un camión con esa placa", true);
+      } else {
+        showToast(data.error || "Error al guardar", true);
+      }
+    } catch (err) {
+      console.error(err);
+      showToast("Error de conexión", true);
+    } finally {
+      btnGuardar.disabled = false;
+      btnGuardar.innerHTML = '<i class="fas fa-check-circle"></i> GUARDAR';
+    }
+  }
+
+  // Inicio
+  listarCamiones();
+</script>
+</body>
+</html>
